@@ -7,8 +7,8 @@
 - Lec 6: Circuit Complexity II: Circuit Lower Bounds
 - Lec 7: Circuit Complexity III: Algorithms from Circuit Lower Bounds
 - **Lec 8: Interactive Proofs**
-- **Lec 9: Derandomization and connections to CLBs**
-- Lec 10: Derandomization and connections to CLBs
+- **Lec 9: Derandomization I: Pseudorandomness and Derandomization**
+- **Lec 10: Derandomization II: Derandomization and Circuit Lower Bounds**
 - Lec 11: Fine-Grained Complexity II
 - Lec 12: Probabilistically Checkable Proofs
 - Lec 13: Counting Complexity
