@@ -1,14 +1,14 @@
-- **Lec 0: An impatient's guide to essential Complexity Theory**
-- **Lec 1: Oracles & The Polynomial Hierarchy**
-- Lec 2: Fine-Grained Complexity I: Introduction
-- **Lec 3: Randomized Computation**     
-- **Lec 4: The structure of NP**
-- **Lec 5: Circuit Complexity I: Non-uniform complexity**
-- Lec 6: Circuit Complexity II: Circuit Lower Bounds
-- Lec 7: Circuit Complexity III: Algorithms from Circuit Lower Bounds
-- **Lec 8: Interactive Proofs**
-- **Lec 9: Derandomization I: Pseudorandomness and Derandomization**
-- **Lec 10: Derandomization II: Derandomization and Circuit Lower Bounds**
-- Lec 11: Fine-Grained Complexity II
-- Lec 12: Probabilistically Checkable Proofs
-- Lec 13: Counting Complexity
+- **Lecture 0: An impatient's guide to essential Complexity Theory**
+- **Lecture 1: Oracles & The Polynomial Hierarchy**
+- Lecture 2: Fine-Grained Complexity I: Introduction
+- **Lecture 3: Randomized Computation**     
+- **Lecture 4: The structure of NP**
+- **Lecture 5: Circuit Complexity I: Non-uniform complexity**
+- Lecture 6: Circuit Complexity II: Circuit Lower Bounds
+- Lecture 7: Circuit Complexity III: Algorithms from Circuit Lower Bounds
+- **Lecture 8: Interactive Proofs**
+- **Lecture 9: Derandomization I: Pseudorandomness and Derandomization**
+- **Lecture 10: Derandomization II: Derandomization and Circuit Lower Bounds**
+- Lecture 11: Fine-Grained Complexity II
+- Lecture 12: Probabilistically Checkable Proofs
+- Lecture 13: Counting Complexity
