@@ -1,0 +1,484 @@
+%Author: Antonis Antonopoulos
+%COMPILE WITH XELATEX
+
+\input{../macros}
+%Scribe or Lecture:
+\newcommand{\scribe}{Antonis Antonopoulos}
+%Lecture number:
+\setcounter{lecount}{2}
+%Lecture title:
+\newcommand{\lectitle}{The Polynomial Hierarchy}
+\newcommand{\version}{Draft version 0.5}
+%%%%%%%%%%%%%%%%%%%%
+%Theorems: \begin{theorem}{<Text>}{<Label>}
+%Definitions: \begin{definition}{<Text>}{<Label>}
+%Corrolaries: \begin{cor}{<Text>}{<Label>}
+%Examples \begin{ex}{<Text>}{<Label>}
+%Remarks: \begin{rem}{<Text>}{<Label>}
+%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\linenumbers
+\input{../titlebox}
+\label{lec:\arabic{lecount}}
+\thispagestyle{ccfooter}
+
+
+\section{Oracle Turing Machines}
+
+
+We can equip a generic Turing Machine with arbitrary access to a language, treated as a black box. This enables us to visit ``parallel computational universes'', where the solution to a specific problem, or a class of problems, is free. Enter oracle worlds!
+
+\medskip
+
+\noindent At first, we define such a model:
+
+\begin{definition}{}{}
+For an arbitrary language $A\subseteq \Sigma^{*}$, a Turing Machine $M^{A}$ with \emph{oracle} $A$ is a multi-string TM with a special tape, called
+\emph{query tape}, and three special states: $q_{q}$ (\emph{query state}), $q_{yes}$ and $q_{no}$ (\textit{answer states}).
+The computation of the oracle machine $M^{A}$ proceeds like an ordinary TM, but it has the special ability to write a string on the query tape, and enter the query state $q_{q}$: \emph{From $q_{q}$ it moves to either $q_{yes}$, $q_{no}$, depending
+on whether the current query string is in $A$ or not.}
+\end{definition}
+
+
+\begin{itemize}
+ \item The machine $M^{A}$ can ask during its computation process several questions $x \stackrel{?}{\in} A$, and use this answer to its further computation.
+ \item By the above definition, the machine $M^{A}$ has access to $A$'s characteristic function $A(x)=\chi_A(x)$, and it can query
+ this function and obtain the answer at one computational step.
+ \item The number of queries is bounded by the overall running time of the TM. For example, a polynomial-time TM can ask at most a polynomial number of queries.
+  \end{itemize}
+
+
+\subsection{Oracle Complexity Classes}
+\begin{definition}{}{}
+Let $\mathcal{C}$ be a time complexity class (deterministic or nondeterministic).
+Define $\mathcal{C}^{A}$ to be the \emph{class} of all languages decided by machines of the same sort and time bound as in $\mathcal{C}$,
+ only that the machines have now oracle access to $A$.
+ Also, we define: $\mathcal{C}_{1}^{\mathcal{C}_{2}}=\bigcup_{L\in\mathcal{C}_{2}}\mathcal{C}_{1}^{L}$.
+\end{definition}
+For example, $\cP^{\NP}=\bigcup_{L\in\NP}\cP^{L}$. Note that $\cP^{\SAT}=\cP^{\NP}$.
+Also, since the oracle is considered a black-box, we have free answers also for the
+complementary language. For example, $\cP^{\NP}=\cP^{\SAT}=\cP^{\overline{\SAT}}=\cP^{\cNP}$.
+
+
+\subsection{Enumerations}
+Recall that we can encode TMs as strings, just by encoding the TM's description using an alphabet, and that this encoding is \emph{not} unique. So, every machine is represented by \textit{infinitely many} strings, and every string can potentially encode \emph{a} TM\footnote{In the case of an invalid encoding, we can easily map this string to the empty TM $M_0$, which has an empty program and always rejects ($M_0(x)=0$ for every $x\in\Ss$).}.
+So, there exists a function $e(x)$ mapping strings to TMs,  such that:
+	\begin{enumerate}
+	 \item For every $x\in \Ss$, $e(x)$ represents a TM.
+	 \item Every TM is represented by at least one $e(x)$.
+	 \item The code of the TM $e(x)$ can be easily decoded.
+	\end{enumerate}
+
+Such a function is called an \emph{enumeration} of TMs (deterministic or nondeterministic).
+
+When we consider classes like $\cP$ or $\NP$, we can easily enumerate only these machines, a \emph{subclass} of all DTMs (NTMs respectively):
+if a function is \emph{time-constructible}, then by definition, there exists a DTM halting after exactly $t(n)$ moves. Such a machine is called a \emph{$t(n)$-clock machine}. For any DTM $M_1$, we can attach a $t(n)$-clock machine $M_2$ and obtain a ``product'' machine $M_3=\langle M_1, M_2 \rangle$, which halts if either $M_1$ or $M_2$ halts, and accepts only if $M_1$ accepts.
+
+Now, consider the functions $p_i(n)=n^i, i \ge 1$. If $\{M_x\}$ is an enumeration of DTMs, let $M_{\langle x,i\rangle}$ be the machine $M_x$ attached with a $p_i(n)$-clock machine.
+Then, $\{M_{\langle x,i\rangle}\}$ is an \emph{enumeration of all polynomial-time clocked machines}, and it is an enumeration of languages in $\cP$, such that:
+      \begin{itemize}
+       \item Every machine $M_{\langle x,i\rangle}$ accepts a language in $\cP$.
+       \item Every language in $\cP$ is accepted by at least a machine in the enumeration {\small(in fact, by infinite number of machines)}.
+      \end{itemize}
+
+\begin{rem}{}{}
+ This list will \emph{not} contain \emph{all} the polynomial-time bounded machines! Remember that it is undecidable to determine whether a given TM halts in polynomial time on all inputs, due to Rice's Theorem.
+\end{rem}
+
+    The same holds for $\NP$, just by enumerating all poly-time alarm clocked NTMs.
+  Also, we can do the same trick with \emph{space}, using a \emph{yardstick}, a DTM that halts after visiting \emph{exactly} $s(n)$ memory cells. We can also enumerate all the functions in $\FP$, and all polynomial-time \emph{oracle} DTMs or NTMs.
+
+
+  
+\subsection{Relativizations of the $\cP$ vs $\NP$ question}
+\begin{theorem}{}{}
+There exists an oracle $A\cs\Ss$, for which $\cP^A=\NP^A$.
+\end{theorem}
+
+\begin{proof}
+Take $A$ to be a $\PSPACE$-complete language.Then:
+$$\PSPACE\cs \cP^A \cs \NP^A \cs \PSPACE^A=\PSPACE^\PSPACE \cs \PSPACE$$
+\begin{itemize}
+ \item Since $A$ is $\PSPACE$-complete, $\PSPACE\cs \cP^A$, because we can reduce in polynomial-time a $\PSPACE$ computation
+ to a query to a $\PSPACE$-complete language.
+ \item Trivially, $\cP^A \cs \NP^A$ (\textit{note that it actually holds for any oracle $A$}).
+ \item $\NP^A \cs \PSPACE^A$, because we can simulate each path in the nondeterministic tree, reusing the same (polynomial) space,  and asking the same oracle questions to $A$ when the machine enters a query state. Notice that it is the same technique we used to prove $\NP \cs \PSPACE$, extended to oracle machines.
+ \item $\PSPACE^\PSPACE \cs \PSPACE$, since a $\PSPACE$ machine can resolve the $\PSPACE$ queries by itself, as a subroutine, again by reusing the (polynomial) space needed for each query question subroutine.\footnote{This also holds for $\cP$, i.e. $\cP^\cP=\cP$.}
+\end{itemize}
+\end{proof}
+
+But, on the other hand:
+\begin{theorem}{}{}
+There exists an oracle $B\cs\Ss$, for which $\textbf{P}^{B}\neq \textbf{NP}^{B}$.
+\end{theorem}
+
+\begin{proof}
+We will try to find a language $L\in\NP^{B}\setminus\cP^{B}$, and a good candidate is: $$L=\{1^n\ |\ \exists x \in B\text{ with }|x|=n\}$$
+It is easy to see that $L\in \NP^{B}$: a NPTM with oracle $B$ can guess all strings $y$ of length $n$ in $\Ss$, and for each $y$ it asks the oracle if $y$ is in $B$.
+The difficult part is to define the oracle $B\cs\Ss$ such that $L\notin \cP^{B}$.
+Without loss of generality, take $\Sigma=\zo$.
+Let $M_1^{\cdot},M_2^{\cdot},\dots$ an enumeration of all PDTMs with oracle, such that every machine appears \emph{infinitely many} times in the enumeration. We will define $B$ iteratively: $B_0=\emptyset$, and $B=\bigcup_{i\ge 0}B_{i}$, where $B_i=\{x \in B\ |\ |x|\le i\}$. Let also $X$ denote a set, the set of \emph{exceptions}, which we will use during the proof.
+
+In the $i^{th}$ stage, we simulate $M_{i}^{B}(1^i)$ for $i^{\log{i}}$ steps. During the simulation, the oracle machine may enter the query state, so we have to determine how to answer questions ``\textit{Is $x$ in $B$?}''.
+Note that we have already defined $B_{i-1}$, so:
+\begin{itemize}
+ \item \textbf{If} $|x|<i$, we look for $x$ in $B_{i-1}$:
+ \begin{itemize}
+ \item \textbf{If} $x\in B_{i-1}$, $M_{i}^{B}$ goes to $q_{yes}$
+ \item      \textbf{Else} $M_{i}^{B}$ goes to $q_{no}$
+ \end{itemize}
+ \item \textbf{If} $|x|\ge i$, $M_{i}^{B}$ goes to $q_{no}$, and $x\to X$, in order to remember this answer, else the definition of $B$ would be inconsistent.
+ \end{itemize}
+ Suppose now, that after at most $i^{\log{i}}$ steps the simulation stops. The simulated machine either accepted, rejected or was stopped before reaching a final state.
+ \begin{itemize}
+ \item If the machine \emph{rejects}, we define $$B_i=B_{i-1}\cup\{x\in\zos:|x|=i,x\notin X\}$$
+ that is, we add to $B_i$  all the strings of length $i$ that are \emph{not} in $X$ (recall that we enforced above that the members of $X$ are not in $B$). Hence, $1^i\in L$, and $L(M_i^B)\ne L$, so we made sure that the machine does \emph{not} decide the language correctly. Of course, for this idea to work, we have to ensure that $\{x\in\zos:|x|=i,x\notin X\}\ne\emptyset$, but that is easy, since
+ each machine is simulated for $i^{\log{i}}$ steps, so it hasn't time to add all the $2^i$ strings to $X$, thus $\{x\in\zos:|x|=i,x\notin X\}=\zo^{i} \setminus X \ne\emptyset$.
+
+ \item If the machine \emph{accepts}, we define $B_i=B_{i-1}$, so that $1^i \notin L$, and $L(M_i^B)\ne L$. The machine is made to err again.
+ \item If the machine \emph{fails to halt} in the allotted time, that is if its polynomial bound is greater than $i^{\log{i}}$, we set $B_i=B_{i-1}$. We have not ensured that $L(M_i^B)\ne L$, but, remember that each machine appears \emph{infinitely many} times in the enumeration, so we know that this machine will be simulated again (and again), so there exists an index $i'$ large enough such that $i'^{\log{i'}}$ will surpass the polynomial bound of the machine, and it will enter in a final state, so we will fall in the above two cases.
+ \end{itemize}
+\end{proof}
+
+
+\subsection{A First Barrier: The Limits of Diagonalization}
+As we saw, an oracle can transfer us to an alternative computational ``\emph{universe}''. Recall that we created a universe where $\cP=\NP$, and another where $\cP\ne\NP$. One can ask when and how we can traverse these universes. If we prove an inclusion between complexity classes, can it be transferred to some, or all, oracle worlds?
+
+Also, notice that diagonalization is a technique that relies on two facts: Firstly, that TMs are (effectively) represented by strings, and secondly, that a TM can simulate another TM without much overhead in the resources. But these two properties of TMs must also stand  for oracle TMs: A TM with oracle access to a language $A$ can also be represented as a string, and a TM with oracle access to $A$ can simulate another TM with oracle access to $A$ (it just asks the query questions of the simulated machine to its own oracle). Hence, diagonalization or any other proof technique that relies only on these two facts, holds also for \emph{every} oracle. Such results are called \emph{relativizing results}. For example, $\cP^{A}\cs\NP^{A}$, for every $A\in\zos$.
+
+The above two theorems indicate that $\cP$ vs. $\NP$ is a \emph{nonrelativizing} result, so diagonalization and any other relativizing method doesn't suffice to prove it. We obviously need something more.
+
+This rules out the possibility of a super-clever diagonalization technique for proving $\cP$ vs. $\NP$ that could elude us.
+
+So, the first barrier we come across is \textbf{Diagonalization}. During the course, we will stumble on two more.
+
+
+\subsection{Cook Reductions}
+Using oracles, we can define more general and useful reductions:
+\begin{definition}{}{}
+ A problem $A$ is \emph{Cook-Reducible} to a problem $B$, denoted by $A\tred B$, if there is an oracle DTM $M^B$ which in
+ polynomial time decides $A$ (\textit{making at most polynomial many queries to $B$}).
+\end{definition}
+
+\begin{itemize}
+ \item  Observe that the above definition is equivalent to $A \in \cP^{B}$.
+  \item If $A\kred B$ $\Rightarrow$ $A \tred B$. This means that Cook reductions are more general than Karp reductions, or, that Karp reductions are very specific and restricted Cook reductions.
+ \item By definition, we have that $\overline{A} \tred A$.
+\end{itemize}
+
+\begin{theorem}{}{}
+$\cP, \PSPACE$ are closed under $\tred$.
+\end{theorem}
+
+\begin{rem}{}{}
+Is $\NP$ closed under $\tred$? (\textit{\small cf. Problem Sets!})
+\end{rem}
+
+\subsection{Relativized Results}
+There are many other oracle worlds:
+  \begin{theorem}{}{}
+   There exists $C \cs \Ss$ such that: $$\cP^C \ne \NP^C = \cNP^C$$
+  \end{theorem}
+\begin{theorem}{}{}
+   There exist $D,E \cs \Ss$ such that: 
+   $$\NP^D \ne \cNP^D \text{ and } \cP^D=\NP^D \cap \cNP^D$$
+   $$\NP^E \ne \cNP^E \text{ and } \cP^E \ne \NP^E \cap \cNP^E$$
+  \end{theorem}
+
+
+\subsection{Random Oracles}
+In the above sections, we proved that $\exists A\cs\Ss:\ \cP^A=\NP^A$, and also that $\exists B\cs\Ss:\ \cP^B\ne \NP^B$.
+One can ask about quantifying this question, e.g. ``\textit{how many oracles make $\cP$ equal to $\NP$, and how many make them differ?}'', or even better ``\textit{what happens if we choose an oracle at random?}''. A na\"{\i}ve way to choose a random oracle is to traverse all the (countable) elements of $\Ss$ in lexicographic order, and add each element to the oracle set with probability $1/2$.
+
+Now, consider the set $\mathcal{U}=Pow(\Ss)$, and the sets:
+$$\{A \in \mathcal{U}:\ \cP^A = \NP^A\}$$
+$$\{B \in \mathcal{U}:\ \cP^B \ne \NP^B\}$$
+Can we compare these two sets, by defining a kind of \emph{measure}, and find which is \emph{larger}?
+
+ \begin{theorem}{Bennet, Gill}{}
+  $$\mathbf{Pr}_{B\cs\Ss}\left[ \cP^B \ne \NP^B\right] = 1$$
+ \end{theorem}
+The above result states than \emph{almost all} oracles (in a measure-theoretic notion) make $\cP$ different from $\NP$. This means that if we travel to a computational parallel universe at random, then \emph{almost surely} in this universe $\cP$ will be different from $\NP$. These kind of results are called measure one results, and there are many in Complexity Theory, all proved in the effort to approach unsolved questions, by relativizing them to other oracle worlds. For a detailed guide to measure one results, you can see \cite{VW97}.
+
+These efforts culminated to the formalization of the \emph{Random Oracle Hypothesis} by Bennett and Gill, which stated informally that ``every statement about relativized complexity classes that holds with probability one relative to a random oracle, also holds in the unrelativized case''. This hypothesis was quite intuitive, but was disproved by S. Kurtz, who presented two counterexamples in \cite{Kur83}.
+
+
+\section{The Polynomial Hierarchy}
+We defined interesting classes such as $\cP^\NP$. We can also define its nondeterministic analogue $\NP^\NP$, and its complement $\cNP^\NP$. These are well defined complexity classes, so we can use them as oracles to other classes, like $\cP^{\NP^\NP}$, $\NP^{\NP^\NP}$ and so on. This forms an hierarchy, known as the Polynomial-Time Hierarchy, the polynomial analogue of Kleene's Arithmetical Hierarchy in recursion theory.
+
+\begin{definition}{Polynomial Hierarchy}{}
+\begin{itemize}
+  \item $\Dp{0}=\Sp{0}=\Pp{0}=\cP$
+  \item $\Dp{i+1}=\cP^{\Sp{i}}$
+  \item $\Sp{i+1}=\NP^{\Sp{i}}$
+  \item $\Pp{i+1}=\cNP^{\Sp{i}}$
+  \item $\textbf{PH}\equiv \bigcup_{i \geqslant 0}\Sp{i}$
+\end{itemize}
+\end{definition}
+
+
+\begin{minipage}[!t]{0.5\textwidth}
+So, intuitively, the $i^{th}$ layer $\Sp{i}$ is defined as $\NP$ with an oracle to the previous layer class $\Sp{i-1}$, its complementary class is $\Pp{i}$, and $\Dp{i}$ is $\cP$ with an oracle to the previous layer class $\Sp{i-1}$.
+
+It can be easily shown that these properties hold:
+
+\begin{itemize}
+ \item $\Sp{i}$, $\Pp{i}\subseteq\Sp{i+1}$
+ \item $A,B \in \Sp{i}\Rightarrow A\cup B \in \Sp{i}$, $A\cap B \in \Sp{i}$
+ \item $A \in \Pp{i}\Rightarrow$ $\overline{A}\in \Sp{i}$
+ \item $A,B \in \Dp{i}\Rightarrow A\cup B$, $A\cap B$ and $\overline{A}\in \Dp{i}$
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[!t]{0.45\textwidth}
+\begin{flushleft}
+$\xymatrix@R-=0.4cm@C-=0.1cm{\vdots &  & \vdots \\
+				&	&	\\
+			      &\Dp{3}=\cP^{\NP^{\NP}}\ar[ul]\ar[ur] &\\
+			      \Pp{2}=\cNP^\NP\ar[ur] &  & \Sp{2}=\NP^\NP\ar[ul] \\
+			      &\Dp{2}=\cP^{\NP}\ar[ul]\ar[ur] &\\
+			      \Pp{1}=\cNP\ar[ur] &  & \Sp{1}=\NP\ar[ul] \\
+			      &\Dp{0}=\Sp{0}= \ar[ul]\ar[ur]&\\
+			      &=\Pp{0}=\Dp{1}=\cP& }$
+\end{flushleft}
+\end{minipage}
+\bigskip
+
+This is an hierarchy of oracles, and as in recursion theory, we can show that it can be viewed as an hierarchy of \emph{alternating quantifiers}! To this end, we prove that we can ``jump'' from $\Pp{i-1}$ to the next $\Sp{i}$ by adding an $\exists$ quantifier. This is a generalization of the $\NP$ quantifier characterization.
+Recall that a relation $R$ is called polynomially balanced if $(x,y) \in R \Rightarrow |y|\le |x|^k$, for some $k \in \mathbb{N}$.
+\begin{theorem}{}{}
+Let $L$ be a language , and $i \geq 1$. $L \in \Sp{i}$ iff there is a polynomially balanced relation $R$
+such that the language $\{x;y : (x,y) \in R\}$ is in $\Pp{i-1}$ and $$L=\{x: \exists y, s.t.:(x,y) \in R\}$$
+\end{theorem}
+\begin{proof}
+We will use induction on $i$:
+\begin{itemize}
+  \item	For $i=1$, we have that $\{x;y:(x,y)\in R\} \in \textbf{P}$, so $L=\{x|\exists y:(x,y)\in R\}\in \textbf{NP}$ (certificate characterization of $\NP$). 
+  
+	
+
+  \item	For $i>1$, suppose that the result holds for $i-1$: 
+  \begin{equation}\label{hyp}
+  A \in \Sp{i-1}\Rightarrow \exists B \in \Pp{i-2}: (z \in A\Leftrightarrow \exists w:(z,w)\in B)
+  \end{equation}
+    We will prove the two directions of the theorem.
+    If there exists such an $R \in \Pp{i-1}$, we must show that $L \in \Sp{i}$, i.e. there exists NTM with $\Sp{i-1}$ oracle deciding $L$. This machine, on input $x$, guesses a $y$ and asks the $\Sp{i-1}$ oracle whether $(x,y)\notin R$ (\textit{we ask the complementary question since $\Sp{i}=co\Pp{i}$}).
+    
+    Conversely, if $L \in \Sp{i}$, we must show the existence of $R$. Since $L \in \Sp{i}$, there exists an NTM $M^{A}$, $A \in \Sp{i-1}$, which decides $L$. Using (\ref{hyp}), there exists $B \in \Pp{i-2}: (z \in A\Leftrightarrow \exists w:(z,w)\in B)$. 
+    
+    We must describe a relation $R$, such as in the case of $\NP$. The relation must verify a certificate for the instance. The main difference here is that we have an oracle machine $M^A$, which during its computation can make oracle calls to the $\Sp{i-1}$ oracle $A$.
+    
+    Observe that for each query $z_i$ that $A$ responds  ``yes'', we have a certificate $w_{i}$ such that $(z_{i},w_{i})\in B$. So, we can define $R$ as:
+    \begin{quote}
+    $R(x,y)=$``$(x,y)\in R$ \textit{iff}$y $\textit{ records an accepting computation of}$M^{A}$\textit{ on} $x$
+	    \textit{, together with a certificate} $w_{i}$ \textit{for each }\textbf{yes} \textit{query} $z_{i}$ \textit{in the computation}.''
+	    \end{quote}
+Now we have to show that $\{x;y:(x,y)\in R\}\in \Pp{i-1}$.
+What must $R$ do to be a correct verifier for $L$? 
+First, it must check that all steps of $M^{A}$ are legal. 
+This isn't different from an $\NP$ verifier, and it takes polynomial time. 
+Secondly, it must check that for every ``yes'' oracle answer $z_i$, it holds that $(z_i,w_i)\in B$. 
+But $B\in\Pp{i-2}$, and thus is in $\Pp{i-1}$. And also for all  ``no'' queries $z_i'$, it has to check that $z_i' \notin A$, which is  another $\Pp{i-1}$ question, so $\{x;y:(x,y)\in R\}\in \Pp{i-1}$.
+\end{itemize}
+\end{proof}
+
+We can prove the same thing for $\Pp{i-1}$, that we can ``jump'' from $\Sp{i-1}$ to the next $\Pp{i}$ by adding an $\forall$ quantifier:
+\begin{cor}{}{}
+Let $L$ be a language , and $i \geq 1$. $L \in \Pp{i}$ iff there is a polynomially balanced relation $R$
+such that the language $\{x;y : (x,y) \in R\}$ is in $\Sp{i-1}$ and $$L=\{x: \forall y, |y|\leq |x|^{k}, s.t.:(x,y) \in R\}$$
+\end{cor}
+
+And if we expand this result $i$ times, until we get an $R$ in $\cP$, we have a characterization of a $\Sp{i}$ (respectively $\Pp{i}$) language with $i$ alternating quantifiers in front of a $\cP$ verifier:
+\begin{cor}{}{}
+Let $L$ be a language , and $i \geq 1$. $L \in \Sp{i}$ iff there is a polynomially balanced, polynomially-time
+decicable $(i+1)$-ary relation $R$ such that:
+$$L=\{x:\exists y_{1}\forall y_{2} \exists y_{3}...Q_{i}y_{i}, s.t.:(x,y_{1},...,y_{i})\in R\}$$
+where the $i^{th}$ quantifier $Q_{i}$ is $\forall$, if $i$ is even, and $\exists$, if $i$ is odd.
+\end{cor}
+
+The above justify the use of the quantifier notation:
+\begin{rem}{}{}
+ $\Sp{i}=\qcc{\underbrace{\exists\forall\exists\cdots Q_i}_{i\text{ quantifiers}}}{\underbrace{\forall\exists\forall\cdots {Q}'_i}_{i\text{ quantifiers}}}$ \hfill $\Pp{i}=\qcc{\underbrace{\forall\exists\forall\cdots Q_i}_{i\text{ quantifiers}}}{\underbrace{\exists\forall\exists\cdots {Q}'_i}_{i\text{ quantifiers}}}$
+ \end{rem}
+
+ \begin{ex}{}{}
+$\Sp{3}=\qcc{\exists\forall\exists}{\forall\exists\forall}$, $\Pp{2}=\qcc{\forall\exists}{\exists\forall}$
+ \end{ex}
+ 
+\begin{theorem}{}{}
+If for some $i \geq 1$, $\Sp{i}=\Pp{i}$, then for all $j>i$:
+$$\Sp{j}=\Pp{j}=\Dp{j}=\Sp{i}$$
+Or, the polynomial hierarchy \emph{collapses} to the $i^{th}$ level.
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}
+ It suffices to show that: $\Sp{i}=\Pp{i}\Rightarrow \Sp{i+1}=\Sp{i}$.
+ 
+ Let $L \in \Sp{i+1}$, so there exists an $R \in \Pp{i}$ such that $L=\{x|\exists y: (x,y) \in R\}$.
+ But $\Pp{i}=\Sp{i}$ by assumption, so $R \in \Sp{i}$. By expanding the characterization again, we have that
+ $(x,y)\in R \Leftrightarrow \exists z: (x,y,z) \in S$, $S \in \Pp{i-1}$. But $y,z$ are polynomial-length certificates, thus their concatenation $y;z$ will also be polynomial. So we proved that 
+ $x \in L \Leftrightarrow \exists y;z:(x,y,z) \in S$, $S \in \Pp{i-1}$, and this implies that $L \in \Sp{i}$.
+ \end{itemize}
+\end{proof}
+
+\begin{cor}{}{}
+If \textbf{P}=\textbf{NP}, or even \textbf{NP}=co\textbf{NP}, the Polynomial Hierarchy collapses to the first level.
+\end{cor}
+
+We can define the $\mathtt{QSAT_i}$ problems, which are generalization of $\SAT$ with $i$ alternating quantifiers applied on the formula:
+\begin{definition}{$\mathtt{QSAT}_{i}$ Definition}{}
+Given expression $\phi$, with Boolean variables partitioned into $i$ sets $X_{i}$,is $\phi$ satisfied by the overall
+truth assignment of the expression:
+$$\exists X_{1}\forall X_{2}\exists X_{3}.....QX_{i} \phi$$ where Q is $\exists$ if $i$ is \emph{odd}, and $\forall$
+if $i$ is even.
+\end{definition}
+As expected:
+\begin{theorem}{}{}
+For all $i \geq 1$ $\mathtt{QSAT}_{i}$ is $\Sp{i}$-complete.
+\end{theorem}
+
+
+\medskip
+These are the ``canonical'' complete problems for every level of the polynomial hierarchy. One can ask what if the whole polynomial hierarchy has a complete problem, but this does not seem plausible:
+
+\begin{theorem}{}{}
+If there is a $\PH$-complete problem, then the polynomial hierarchy collapses to some finite level.
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}
+ Let $L$ is \textbf{PH}-complete. Since $L \in \PH$, $\exists i\ge 0:L \in \Sp{i}$. But any $L' \in \Sp{i+1}$ reduces to $L$, since it is \textbf{PH}-complete. $\PH$ is closed under reductions, so we imply that $L' \in \Sp{i}$, so $\Sp{i}=\Sp{i+1}$.
+\end{itemize}
+\end{proof}
+
+The $\mathtt{QSAT}_{i}$ problems we defined above are of course special cases of the $\TQBF$ problem, which is $\PSPACE$-complete. From this we immediately have:
+\begin{theorem}{}{}
+$\PH\subseteq \PSPACE$
+\end{theorem}
+It is an open question whether $\PH\stackrel{?}{=} \PSPACE$. Note that if they are equal, then $\PH$ has complete problems, so it collapses to some finite level.
+
+\subsection{Relativized Results}
+  Let's see how the inclusion of the Polynomial Hierarchy to Polynomial Space, and the inclusions of
+  each level of $\PH$  to the next relativizes:
+
+  \begin{theorem}{Yao 1985, H\aa{}stad 1986}{}
+   $\PH^A \ne \PSPACE^A$ relative to \emph{some} oracle $A\cs \Ss$
+  \end{theorem}
+
+  \begin{theorem}{Cai 1986, Babai 1987}{}
+   $\mathbf{Pr}_{A}[\PH^A \ne \PSPACE^A]=1$
+  \end{theorem}
+  \begin{theorem}{Yao 1985, H\aa{}stad 1986}{}
+   $(\forall i\in\mathbb{N})\ \Sigma_{i}^{p,A} \cps \Sigma_{i+1}^{p,A}$ relative to \emph{some} oracle $A\cs \Ss$.
+  \end{theorem}
+  \begin{theorem}{Rossman-Servedio-Tan, 2015}{}
+   $\mathbf{Pr}_{A}[(\forall i\in\mathbb{N})\ \Sigma_{i}^{p,A} \cps \Sigma_{i+1}^{p,A}]=1$
+  \end{theorem}
+
+
+\section{The Complexity of Optimization Problems}
+
+Let  $\phi$ be a Boolean formula with $n$ variables..
+It is easy to see that we can reduce the satisfiability of $\phi$ to the satisfiability of two formulas with $n-1$ variables:
+ $$\phi \in \SAT \Leftrightarrow \left( \phi|_{x_1=0}\in \SAT\right) \lor \left(\phi|_{x_1=1}\in \SAT \right)$$
+ This property is called  \emph{self-reducibility} of $\SAT$. Many other problems are self-reducible, which means that they can be reduced to ``smaller'' instances of themselves.
+ 
+\medskip
+\noindent 
+\begin{minipage}{0.4\linewidth}
+Imagine there was a $\SAT$ oracle. Then, we could ask it questions of type $(\phi|_{x_i=j} \stackrel{?}{\in} \SAT)$. So, we could traverse the self-reducibility tree, asking the oracle at every node, and determine the path depending on the oracle answers. We would only need $2n$ oracle calls to the \emph{alleged} $\SAT$ oracle.
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\begin{ex}{Self-Reducibility Tree of depth $n$}{}
+\begin{center}
+\begin{tikzpicture}[level distance=1.5cm,
+  level 1/.style={sibling distance=4cm},
+  level 2/.style={sibling distance=2cm}]
+  \node {$\phi(x_1,x_2)$}
+    child {node {$\phi|_{x_1=0}$}
+      child {node {$\phi|_{x_1=0,x_2=0}$}}
+      child {node {$\phi|_{x_1=0,x_2=1}$}}
+    }
+    child {node {$\phi|_{x_1=1}$}
+    child {node {$\phi|_{x_1=1,x_2=0}$}}
+      child {node {$\phi|_{x_1=1,x_2=1}$}}
+    };
+\end{tikzpicture}
+\end{center}
+\end{ex}
+\end{minipage}
+
+\medskip
+
+Let $\FP$ be the function analogue of $\cP$: it contains functions computable by a DTM in polynomial time.
+Also, define the function problem $\texttt{FSAT}$:
+\begin{definition}{\texttt{FSAT}}{}
+Given a Boolean expression $\phi$, if $\phi$ is satisfiable then return a satisfying truth assignment for $\phi$. Otherwise return ``no''.
+\end{definition}
+The above shows that: $$ \mathtt{FSAT} \in \FP \Leftrightarrow \SAT \in \cP$$
+since if $\SAT\in\cP$, we can use the self-reducibility property to fix variables one-by-one, and retrieve a solution. On the other hand, if we have a solution, we know that a solution exists.
+The above indicate that we can extract the solution of the optimization problem by using an oracle to the corresponding decision problem.
+
+\subsection{What about $\TSP$?}
+As before, we can solve $\TSP$ using a hypothetical algorithm for the $\NP$-complete decision version of $\TSP$ (denoted as $\TSP_D$):
+\begin{itemize}
+ \item We can find the cost of the optimum tour by \emph{binary search} in the interval $[0,2^n]$, where $n$ is the input length. Obviously, the optimal cost will be somewhere in this interval. We need $n$ oracle calls for this.
+ 
+ \item When we find the optimum cost $C$, we fix it, and start changing intercity distances one-by one, by setting each distance to $C+1$.
+
+ 
+ \item We then ask the $\NP$-oracle if there still is a tour of optimum cost at most $C$:
+	\begin{itemize}
+	 \item If there is, then this edge is not in the optimum tour.
+	 \item If there is not, we know that this edge is in the optimum tour.
+	\end{itemize}
+
+ \item After at most $n^2$ (polynomial) oracle queries, we can extract the optimum tour, and thus have the solution to $\TSP$.
+\end{itemize}
+
+\subsection{The Classes $\cP^{\NP}$ and $\FP^{\NP}$}
+Recall that $\cP^{\SAT}$ is the class of languages decided in polynomial time with a $\SAT$ oracle. We can ask  a polynomial number of adaptive queries. Since $\SAT$ is $\NP$-complete, it holds that $\cP^{\SAT}$=$\cP^\NP$.
+
+Now, $\textbf{FP}^{\textbf{NP}}$ is the class of \emph{functions} that can be computed by a poly-time DTM with a \texttt{SAT} oracle. It is easy to see (by using the procedures we described) that:
+$$\mathtt{FSAT},\TSP \in \FP^{\NP}$$
+
+What about completeness in $\FP^{\NP}$? It is a well-defined syntactic class, so it deserve to have complete problems. But we need reductions between function problems. A generic form of such reductions is:
+\begin{definition}{Reductions for Function Problems}{}
+A function problem $A$ reduces to $B$ if there exists $R, S \in \mathbf{FL}$ such that:
+\begin{itemize}
+ \item $x\in A \Rightarrow R(x) \in B$.
+ \item If $z$ is a correct output of $R(x)$, then $S(z)$ is a correct output of $x$.
+\end{itemize}
+\end{definition}
+Using this reductions, it can be shown that:
+\begin{theorem}{}{}
+$\TSP$ is $\FP^\NP$-complete.
+\end{theorem}
+
+\section{Summary}
+\begin{itemize}
+ \item Oracle TMs have one-step oracle access to some language.
+ \item There exist oracles $A,B\cs\Ss$ such that $\cP^A=\NP^A$ and $\cP^B\ne \NP^B$.
+ \item Relativizing results hold for \emph{every} oracle.
+ \item A Cook reduction $A\tred B$ is a poly-time TM deciding $A$, by using $B$ as an oracle.
+ \item The Polynomial Hierarchy can be viewed as:
+       \begin{itemize}
+	 \item Oracle hierarchy of consecutive $\NP$ oracles.
+	 \item Quantifier hierarchy of alternating quantifiers.
+       \end{itemize}
+ \item If for some $i\ge 1$ $\Sigma_i^p=\Pi_i^p$, or there is a $\PH$-complete problem, then PH collapses to some finite level.
+ \item Optimization problems with decision version in $\NP$ (such as $\mathtt{TSP}$)
+       are in $\FP^\NP$.
+\end{itemize}
+
+
+\small{
+\nocite{AB09,Pap94,DK00,Go08}
+
+
+\bibliographystyle{alpha}
+\bibliography{../refs}
+}
+
+\end{document}

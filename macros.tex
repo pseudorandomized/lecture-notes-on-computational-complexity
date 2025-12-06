@@ -1,0 +1,139 @@
+%Author: Antonis Antonopoulos
+%COMPILE WITH XELATEX
+
+\documentclass[12pt]{article}
+\def\draft{0}
+
+\usepackage{fontspec}
+\usepackage{xunicode}
+\usepackage{xltxtra}
+% \usepackage{xgreek}
+\usepackage{amsfonts}
+% \usepackage{pstricks}
+\usepackage{xcolor}
+\setromanfont{FreeSerif}
+\setsansfont{FreeSerif}
+\setmonofont{FreeSerif}
+\usepackage{listings}
+\lstdefinestyle{customc}{
+  belowcaptionskip=1\baselineskip,
+  breaklines=true,
+  frame=L,
+  xleftmargin=\parindent,
+  language=Python,
+  showstringspaces=false,
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\bfseries\color{green!40!black},
+  commentstyle=\itshape\color{purple!40!black},
+  identifierstyle=\color{blue},
+  backgroundcolor = \color{lightgray},
+  stringstyle=\color{orange},
+}
+
+\lstdefinestyle{customasm}{
+  belowcaptionskip=1\baselineskip,
+  frame=L,
+  xleftmargin=\parindent,
+  language=[x86masm]Assembler,
+  basicstyle=\footnotesize\ttfamily,
+  commentstyle=\itshape\color{purple!40!black},
+}
+
+\lstset{escapechar=@,style=customc}
+
+
+
+
+\input{../0CC}
+% \pagestyle{plain}
+\usepackage{scrextend}
+\usepackage{amsfonts, fullpage, rotating, amssymb, xcolor, tikz, framed}
+\usepackage{amsthm}
+
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancypagestyle{ccfooter}{%
+  \lfoot{\begin{minipage}[t]{1.7cm}
+\includegraphics[scale=0.023]{../CC-NC-ND-large.png}
+\end{minipage}
+\begin{minipage}[b]{6.2cm}
+\tiny \textcopyright Antonis Antonopoulos, 2022.
+This work is licensed under a Creative
+Commons Attribution-NonCommercial-
+NoDerivatives 4.0 International License.
+\tiny\color{gray}\input{../githash.tex}
+\end{minipage}
+  }
+  \rfoot{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.2pt}
+  }
+  
+\usepackage{scrextend}
+\usepackage{hyperref}
+\usepackage[tocindentauto]{tocstyle}
+\usetocstyle{standard}
+\setcounter{tocdepth}{1}
+\newcounter{lecount}
+
+\renewcommand\thesection{\arabic{lecount}.\arabic{section}}
+\renewcommand\labelitemi{$\color{gray}\blacktriangleright$}
+\usepackage{tikz}
+
+\newtheorem{exmpl}{Example}[lecount]
+\newenvironment{ex}[2]{
+\begin{exmpl}[#1]\label{#2}
+
+}{
+\end{exmpl}
+}
+\newenvironment{example}[2]{
+\begin{exmpl}[#1]\label{#2}
+
+}{
+\end{exmpl}
+}
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+
+\definecolor{silver}{rgb}{0.75, 0.75, 0.75}% 
+\definecolor{lightgray}{gray}{0.95}
+
+\theoremstyle{plain}%
+
+\newtcbtheorem[number within=lecount]{theorem}{Theorem}%
+{colback=gray!5,colframe=gray!150!white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none,before
+skip=10pt,after skip=10pt}{theo}
+
+\newtcbtheorem[number within=lecount]{definition}{Definition}%
+{colback=gray!5,colframe=gray!150!white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none,before
+skip=10pt,after skip=10pt}{def}
+
+\newtcbtheorem[number within=lecount]{cor}{Corollary}%
+{colback=gray!5,colframe=gray!150!white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none,before
+skip=10pt,after skip=10pt}{cor}
+
+\newtcbtheorem[number within=lecount]{lemma}{Lemma}%
+{colback=gray!5,colframe=gray!150!white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none,before
+skip=10pt,after skip=10pt}{lem}
+
+\tcolorboxenvironment{ex}{
+colback=white,colframe=silver,before skip=10pt,after skip=10pt }
+
+\newtcbtheorem[number within=lecount]{rem}{Remark}%
+{frame empty,interior empty,colframe=gray!50!white,
+coltitle=gray!50!black,fonttitle=\bfseries,colbacktitle=gray!15!white,before skip=10pt,after skip=10pt}{rem}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=purple,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=magenta
+}
+
+\usepackage[all]{xy}
+\usepackage{lineno}

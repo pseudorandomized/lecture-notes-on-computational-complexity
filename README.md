@@ -1,0 +1,14 @@
+- Lec 0: An impatient's guide to essential Complexity Theory
+- Lec 1: Oracles & The Polynomial Hierarchy
+- Lec 2: Fine-Grained Complexity I: Introduction
+- Lec 3: Randomized Computation     
+- Lec 4: The structure of NP
+- Lec 5: Circuit Complexity I: Non-uniform complexity
+- Lec 6: Circuit Complexity II: Circuit Lower Bounds
+- Lec 7: Circuit Complexity III: Algorithms from Circuit Lower Bounds
+- Lec 8: Interactive Proofs
+- Lec 9: Derandomization and connections to CLBs
+- Lec 10: Derandomization and connections to CLBs
+- Lec 11: Fine-Grained Complexity II
+- Lec 12: Probabilistically Checkable Proofs
+- Lec 13: Counting Complexity

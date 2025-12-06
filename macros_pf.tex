@@ -1,0 +1,105 @@
+%Author: Antonis Antonopoulos
+%COMPILE WITH XELATEX
+
+\documentclass[12pt]{article}
+\def\draft{0}
+
+\usepackage{fontspec}
+\usepackage{xunicode}
+\usepackage{xltxtra}
+% \usepackage{xgreek}
+\usepackage{amsfonts}
+% \usepackage{pstricks}
+\usepackage{xcolor}
+\setromanfont{FreeSerif}
+\setsansfont{FreeSerif}
+\setmonofont{FreeSerif}
+
+\input{../0CC}
+% \pagestyle{plain}
+\usepackage{scrextend}
+\usepackage{amsfonts, fullpage, rotating, amssymb, xcolor, tikz, framed}
+\usepackage{amsthm}
+
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancypagestyle{ccfooter}{%
+  \lfoot{\begin{minipage}[t]{1.7cm}
+\includegraphics[scale=0.023]{../CC-NC-ND-large.png}
+\end{minipage}
+\begin{minipage}[b]{6.2cm}
+\tiny \textcopyright Antonis Antonopoulos, 2022.
+This work is licensed under a Creative
+Commons Attribution-NonCommercial-
+NoDerivatives 4.0 International License.
+\tiny\color{gray}\input{../githash.tex}
+\end{minipage}
+  }
+  \rfoot{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.2pt}
+  }
+  
+\usepackage{scrextend}
+\usepackage{hyperref}
+\usepackage[tocindentauto]{tocstyle}
+\usetocstyle{standard}
+\setcounter{tocdepth}{1}
+\newcounter{lecount}
+
+\renewcommand\thesection{\arabic{lecount}.\arabic{section}}
+\renewcommand\labelitemi{$\color{gray}\blacktriangleright$}
+\usepackage{tikz}
+
+\newtheorem{exmpl}{Example}[lecount]
+\newenvironment{ex}[2]{
+\begin{exmpl}[#1]\label{#2}
+
+}{
+\end{exmpl}
+}
+\newenvironment{example}[2]{
+\begin{exmpl}[#1]\label{#2}
+
+}{
+\end{exmpl}
+}
+
+
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems}
+
+\definecolor{silver}{rgb}{0.75, 0.75, 0.75}% 
+\definecolor{lightgray}{gray}{0.95}
+
+\theoremstyle{plain}%
+
+\newtcbtheorem[number within=lecount]{theorem}{Theorem}%
+{colback=white,colframe=gray!30!white,coltitle=gray!75!black,colbacktitle=white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none}{theo}
+
+\newtcbtheorem[number within=lecount]{definition}{Definition}%
+{colback=white,colframe=gray!150!white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none}{dfn}
+
+\newtcbtheorem[number within=lecount]{cor}{Corollary}%
+{colback=white,colframe=gray!150!white,fonttitle=\bfseries,description delimiters parenthesis,separator sign none}{cor}
+
+\tcolorboxenvironment{ex}{
+colback=white, enhanced jigsaw,colframe=silver,interior hidden,
+breakable,before skip=10pt,after skip=10pt }
+
+\newtcbtheorem[number within=lecount]{rem}{Remark}%
+{enhanced,frame empty,interior empty,colframe=gray!50!white,
+coltitle=w!50!black,fonttitle=\bfseries,colbacktitle=gray!15!white,
+borderline={0.5mm}{0mm}{gray!80!white},
+borderline={0.5mm}{0mm}{black!50!white,dashed},
+attach boxed title to top center={yshift=-2mm},
+boxed title style={boxrule=0.4pt},varwidth boxed title}{rem}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=purple,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=magenta
+}
